@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.11.1] - 2026-12-08
+### :bug: Bug Fixes
+- [`df18676`](https://github.com/JakeStanger/mpd-discord-rpc/commit/df18676c74b83fe30a87f40378f7e89b5c6f8ad6) - quote and URL-encode MusicBrainz search query *(commit by [@aypro](https://github.com/aypro))*
+- [`75b76be`](https://github.com/JakeStanger/mpd-discord-rpc/commit/75b76bea86a09e84145a8ed15c590356e70bc2cc) - also expand state with zwsp *(commit by [@fxzzi](https://github.com/fxzzi))*
+- [`5f0c818`](https://github.com/JakeStanger/mpd-discord-rpc/commit/5f0c818848bc8ad709cc90642750c662b039c985) - prevent duplicate and dead discord connections *(commit by [@fxzzi](https://github.com/fxzzi))*
+
+
 ## [v1.11.0] - 2026-01-24
 ### :sparkles: New Features
 - [`828b94a`](https://github.com/JakeStanger/mpd-discord-rpc/commit/828b94a2fa2b05c97f466f361451c27817042084) - configurable activity button for searching active song on another platform *(commit by [@ReallyWeirdCat](https://github.com/ReallyWeirdCat))*
@@ -110,3 +117,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v1.9.0]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.8.1...v1.9.0
 [v1.10.0]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.9.0...v1.10.0
 [v1.11.0]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.10.0...v1.11.0
+[v1.11.1]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.11.0...v1.11.1
