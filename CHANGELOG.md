@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.12.0] - 2026-12-08
+### :sparkles: New Features
+- [`027c600`](https://github.com/JakeStanger/mpd-discord-rpc/commit/027c60029ffe9aee35445524533b315418e56f35) - listenbrainz_url token *(commit by [@bandithedoge](https://github.com/bandithedoge))*
+
+### :bug: Bug Fixes
+- [`c43f0bc`](https://github.com/JakeStanger/mpd-discord-rpc/commit/c43f0bc4ee6018cff8a397ea05146a8c1d9ba0b2) - pad {large,small}_text to 2 chars as well *(commit by [@fxzzi](https://github.com/fxzzi))*
+
+
 ## [v1.11.1] - 2026-12-08
 ### :bug: Bug Fixes
 - [`df18676`](https://github.com/JakeStanger/mpd-discord-rpc/commit/df18676c74b83fe30a87f40378f7e89b5c6f8ad6) - quote and URL-encode MusicBrainz search query *(commit by [@aypro](https://github.com/aypro))*
@@ -118,3 +126,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [v1.10.0]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.9.0...v1.10.0
 [v1.11.0]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.10.0...v1.11.0
 [v1.11.1]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.11.0...v1.11.1
+[v1.12.0]: https://github.com/JakeStanger/mpd-discord-rpc/compare/v1.11.1...v1.12.0
