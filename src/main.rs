@@ -212,9 +212,9 @@ impl<'a> Service<'a> {
                     replace_tokens(&format.state, &self.tokens.state, &song, status),
                     MAX_BYTES,
                 );
-                let large_text =
+                let mut large_text =
                     replace_tokens(&format.large_text, &self.tokens.large_text, &song, status);
-                let small_text =
+                let mut small_text =
                     replace_tokens(&format.small_text, &self.tokens.small_text, &song, status);
 
                 let button1_text = replace_tokens(
@@ -242,13 +242,14 @@ impl<'a> Service<'a> {
                     status,
                 );
 
-                // discord requires details and state to be at least two characters. So extend them with
-                // zero-width spaces if it's too short. https://en.wikipedia.org/wiki/Zero-width_space
-                while details.chars().count() < 2 {
-                    details.push('\u{200B}');
+                // discord requires these to be at least two characters.
+                pad_min_len(&mut details);
+                pad_min_len(&mut state);
+                if !large_text.is_empty() {
+                    pad_min_len(&mut large_text);
                 }
-                while state.chars().count() < 2 {
-                    state.push('\u{200B}');
+                if !small_text.is_empty() {
+                    pad_min_len(&mut small_text);
                 }
 
                 let timestamps = get_timestamp(status, format.timestamp);
@@ -336,6 +337,15 @@ fn replace_tokens(
         compiled_string = compiled_string.replace(format!("${token}").as_str(), value.as_str());
     }
     compiled_string
+}
+
+/// Discord requires text fields to be at least two characters,
+/// so extend the string with zero-width spaces if it's too short.
+/// https://en.wikipedia.org/wiki/Zero-width_space
+fn pad_min_len(str: &mut String) {
+    while str.chars().count() < 2 {
+        str.push('\u{200B}');
+    }
 }
 
 /// Clamps a string to a specified length (byte count).
