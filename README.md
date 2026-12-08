@@ -99,6 +99,7 @@ from MPD:
 - `$genre`
 - `$duration`
 - `$elapsed`
+- `$listenbrainz_url` (empty if the current track has no MusicBrainz recording ID tag)
 
 ### Default Configuration
 
