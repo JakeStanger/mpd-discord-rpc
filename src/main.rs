@@ -117,6 +117,15 @@ async fn main() {
                     ServiceEvent::Error(err) => {
                         error!("{err}");
                         sleep(Duration::from_secs(IDLE_TIME)).await;
+                        // A single Discord restart queues several disconnect and Io Error events,
+                        // and every start() spawns a new connection manager thread without stopping
+                        // the previous one, so the burst must coalesce into a single restart. Otherwise
+                        // several IPC connections end up open and a SET_ACTIVITY and its later clear can
+                        // go out on different ones, leaving the last activity stuck on screen.
+                        while matches!(
+                            rx.try_recv(),
+                            Ok(ServiceEvent::Error(_))
+                        ) {}
                         service.start();
                     }
                 }
